@@ -25,16 +25,27 @@ LOG_FILE="logs/techradar-agent-${LOG_DATE}.log"
 status=0
 /opt/homebrew/bin/uv run run.py --config config/config.toml --time 08:00 "$@" >>"$LOG_FILE" 2>&1 || status=$?
 
+# Tune only after a Friday scan, from the 7 days of evidence ending that day.
+# A run that finishes deletes those days' evidence; a failed or stopped run
+# keeps it. The weekday comes from LOG_DATE, so a --date backfill for a Friday
+# tunes too. Other days log a skip line and exit with the scan's status. After
+# a failed Friday, tune the missed week by hand with --days 14.
+if [ "$(date -j -f %Y-%m-%d "$LOG_DATE" +%u)" != 5 ]; then
+    echo "tuner skipped (runs on Fridays)" >>"$LOG_FILE"
+    exit "$status"
+fi
+
 # Tune after the scan, even when it failed: the tuner judges whatever evidence
 # was recorded. A tuner failure is logged and never changes the exit status.
 # perl's alarm stops the tuner after TUNE_TIMEOUT seconds (macOS has no
 # timeout command). A stopped run exits 142. Applying takes seconds at the
 # end of a run, so a stop almost always lands before it; the report path in
-# the log says how far the run got.
-TUNE_TIMEOUT=5400
+# the log says how far the run got. A daily tune took 13 to 20 minutes, so a
+# week's evidence gets 4 hours.
+TUNE_TIMEOUT=14400
 tune_status=0
 PYTHONUNBUFFERED=1 perl -e 'alarm shift; exec @ARGV' "$TUNE_TIMEOUT" \
-    /opt/homebrew/bin/uv run run.py tune --config config/config.toml --date "$LOG_DATE" >>"$LOG_FILE" 2>&1 || tune_status=$?
+    /opt/homebrew/bin/uv run run.py tune --config config/config.toml --date "$LOG_DATE" --days 7 >>"$LOG_FILE" 2>&1 || tune_status=$?
 if [ "$tune_status" = 142 ]; then
     echo "tuner failed (stopped after ${TUNE_TIMEOUT}s)" >>"$LOG_FILE"
 elif [ "$tune_status" != 0 ]; then

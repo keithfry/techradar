@@ -65,7 +65,10 @@ hook = "hooks.publish:publish_hook"
 files = ["topics/ai.toml", "topics/research.toml", "topics/robotics.toml"]
 
 [tuning]
-# After each scan, Claude Opus 5.5 judges the ad and dedup decisions and
-# applies fixes that pass a regression check. Data lives in news-radar's
+# After the Friday scan (see run-agent.sh), Claude Opus 5.5 judges the week's ad and dedup
+# decisions and applies fixes that pass a regression check. Data lives in news-radar's
 # ignored data/ folder. See news-radar docs/superpowers/specs/2026-11-23-ad-dedup-tuning-design.md.
 enabled = true
+# A week holds about 700 ad records. The defaults (300) fit one day.
+max_items_per_run = 1200
+max_gate_today_cases = 1200

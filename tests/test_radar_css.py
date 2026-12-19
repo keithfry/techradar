@@ -18,6 +18,7 @@ PAIRS = [
     ("--kf-heading", "--kf-surface"), ("--kf-link", "--kf-bg"), ("--kf-link", "--kf-surface"),
     ("--kf-link", "--kf-surface-2"), ("--kf-visited", "--kf-bg"), ("--kf-visited", "--kf-surface"),
     ("--kf-link-hover", "--kf-surface"), ("--kf-on-accent", "--kf-accent"),
+    ("--kf-heading", "--kf-highlight"), ("--kf-text", "--kf-surface-2"),
     ("--kf-danger", "--kf-surface"), ("--kf-arxiv", "--kf-surface"), ("--kf-robotics", "--kf-surface"),
 ] + [(f"--tag-{k}-fg", f"--tag-{k}-bg") for k in TAGS]
 

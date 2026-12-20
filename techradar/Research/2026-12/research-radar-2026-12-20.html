@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Daily Digest &mdash; December 20, 2026</title>
+<meta property="og:title" content="Research Daily Digest — December 20, 2026"/>
+<meta property="og:description" content="Research news digest — December 20, 2026"/>
+<meta property="og:image" content="https://keithfry.net/techradar/Research/2026-12/research-radar-2026-12-20.og.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://keithfry.net/techradar/Research/2026-12/research-radar-2026-12-20.og.jpg"/>
+<link rel="stylesheet" href="../../radar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="Site">
+  <a class="site-bar-home" href="https://keithfry.net/">Keith Fry</a>
+  <ol class="site-bar-crumbs">
+    <li><a href="../../">Tech Radar</a></li>
+    <li><a href="../">Research</a></li>
+    <li aria-current="page">December 20, 2026</li>
+  </ol>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">⚡ Daily Briefing</div>
+  <h1>Research Daily Digest</h1>
+  <div class="dateline">Sunday, December 20, 2026 &mdash; 8:00 AM ET</div>
+  <div class="header-stats">
+    <span class="stat-pill">📬 0 Newsletters</span>
+    <span class="stat-pill">📰 0 Articles</span>
+    <span class="stat-pill">⚠️ 1 Feed Error</span>
+    <span class="stat-pill">🗑 0 Removed</span>
+  </div>
+  <div class="podcast-player" data-transcript="https://keithfry.net/techradar/Research/2026-12/research-radar-2026-12-20.transcript.json" data-chapters="https://keithfry.net/techradar/Research/2026-12/research-radar-2026-12-20.chapters.json">
+    <audio controls preload="none" src="https://keithfry.net/techradar/Research/2026-12/research-radar-2026-12-20.mp3">Your browser does not support audio.</audio>
+  <a class="podcast-subscribe" href="https://keithfry.net/techradar/Research/podcast.rss">🎙 Subscribe</a>
+  </div>
+  <details class="read-along" hidden><summary>Read along</summary><div class="ra-body"></div></details>
+  <div class="kb-help"><kbd>↓</kbd> or <kbd>n</kbd> next item &middot; <kbd>↑</kbd> or <kbd>b</kbd> previous &middot; <kbd>Enter</kbd> open &middot; <kbd>Esc</kbd> clear</div>
+</div>
+
+<div class="container">
+
+  <div class="problem-feeds">
+    <h2>⚠️ Problem Feeds</h2>
+    <ul>
+      <li><strong>arXiv - cs.LG</strong> — <a href="https://arxiv.org/rss/cs.LG" target="_blank" rel="noopener">https://arxiv.org/rss/cs.LG</a> — <span class="error-reason">403 Client Error: Forbidden for url: https://export.arxiv.org/rss/cs.LG</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  Research Daily Digest &bull; Sunday, December 20, 2026 — 8:00 AM ET &bull; Sources: Gmail + 0 RSS items via techradar-agent
+</footer>
+
+<script>
+(function(){
+  const removedLink = document.querySelector('a[href="#removed-items"]');
+  if (removedLink) removedLink.addEventListener('click', () => { document.getElementById('removed-items').open = true; });
+  const active = new Set();
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      active.has(chip.dataset.tag) ? active.delete(chip.dataset.tag) : active.add(chip.dataset.tag);
+      applyFilter();
+    });
+  });
+  function applyFilter() {
+    document.querySelectorAll('.filter-chip').forEach(c => {
+      c.classList.toggle('active', active.has(c.dataset.tag));
+      c.classList.toggle('dimmed', active.size > 0 && !active.has(c.dataset.tag));
+    });
+    document.querySelectorAll('.card').forEach(card => {
+      if (active.size === 0) { card.classList.remove('hidden'); return; }
+      const tags = (card.dataset.tags || '').split(' ');
+      card.classList.toggle('hidden', !tags.some(t => active.has(t)));
+    });
+    document.querySelectorAll('.subsection').forEach(sub => {
+      let el = sub.nextElementSibling, any = false;
+      while (el && !el.classList.contains('subsection') && !el.classList.contains('section-header')) {
+        if (el.classList.contains('card') && !el.classList.contains('hidden')) any = true;
+        el = el.nextElementSibling;
+      }
+      sub.classList.toggle('hidden', !any);
+    });
+    document.querySelectorAll('.section-block').forEach(block => {
+      const any = [...block.querySelectorAll('.card')].some(c => !c.classList.contains('hidden'));
+      block.classList.toggle('hidden', !any);
+    });
+  }
+})();
+</script>
+<div class="nav-buttons">
+  <button class="nav-btn nav-prev" data-step="-1" aria-label="Previous item">&uarr;</button>
+  <button class="nav-btn nav-next" data-step="1" aria-label="Next item">&darr;</button>
+</div>
+<script>
+(function(){
+  let current = null;
+  const visibleCards = () => [...document.querySelectorAll('.card')].filter(c => c.offsetParent !== null);
+  function mark(card) {
+    if (current) current.classList.remove('kb-selected');
+    current = card;
+    if (card) card.classList.add('kb-selected');
+  }
+  function select(card) {
+    mark(card);
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const link = card.querySelector('h3 a');
+    if (link) link.focus({ preventScroll: true });
+  }
+  function firstInView(cards, forward) {
+    if (forward) return cards.find(c => c.getBoundingClientRect().bottom > 0) || cards[0];
+    return [...cards].reverse().find(c => c.getBoundingClientRect().top < window.innerHeight) || cards[cards.length - 1];
+  }
+  function move(step) {
+    const cards = visibleCards();
+    if (!cards.length) return;
+    const i = cards.indexOf(current);
+    if (i === -1) { select(firstInView(cards, step > 0)); return; }
+    select(cards[Math.min(Math.max(i + step, 0), cards.length - 1)]);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'ArrowDown' || e.key === 'n') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp' || e.key === 'b') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Escape') { mark(null); if (document.activeElement) document.activeElement.blur(); }
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => move(Number(btn.dataset.step)));
+  });
+  // Clicking a card makes it the starting point for the keys and buttons.
+  document.addEventListener('click', e => {
+    const card = e.target.closest && e.target.closest('.card');
+    if (card) mark(card);
+  });
+})();
+</script>
+<script>
+(function(){
+  const player = document.querySelector('.podcast-player[data-transcript]');
+  const panel = document.querySelector('.read-along');
+  if (!player || !panel || !window.fetch) return;
+  const audio = player.querySelector('audio');
+  const body = panel.querySelector('.ra-body');
+  const lines = [];
+  let active = -1, manualAt = 0;
+
+  const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+  function cardFor(chapter, cards) {
+    if (!chapter.title) return null;
+    return cards.find(c => { const a = c.querySelector('h3 a'); return chapter.url && a && a.getAttribute('href') === chapter.url; })
+      || cards.find(c => { const h = c.querySelector('h3'); return h && h.textContent.trim() === chapter.title.trim(); })
+      || null;
+  }
+
+  function seek(t) {
+    audio.currentTime = t;
+    if (audio.readyState === 0) audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; }, { once: true });
+    manualAt = 0;
+    const playing = audio.play();
+    if (playing) playing.catch(() => {});
+  }
+
+  function build(segments, chapters) {
+    chapters = chapters.filter(c => typeof c.startTime === 'number').sort((a, b) => a.startTime - b.startTime);
+    if (!chapters.length || chapters[0].startTime > 0) chapters.unshift({ startTime: 0, title: '' });
+    const cards = [...document.querySelectorAll('.card')];
+    let ci = 0, section = null, para = null, card = null;
+    segments.forEach(seg => {
+      let next = ci;
+      while (next + 1 < chapters.length && seg.startTime >= chapters[next + 1].startTime) next++;
+      if (!section || next !== ci) {
+        ci = next;
+        const chapter = chapters[ci];
+        card = cardFor(chapter, cards);
+        section = document.createElement('div');
+        section.className = 'ra-section';
+        if (chapter.title) {
+          const start = seg.startTime;
+          // Show the story as its card does: source line, then headline,
+          // linked to the article when the card links it. The ▶ button
+          // plays from the story's first sentence.
+          const via = card && card.querySelector('.via');
+          const cardTitle = card && card.querySelector('h3');
+          const link = cardTitle && cardTitle.querySelector('a[href]');
+          if (via) {
+            const source = document.createElement('div');
+            source.className = 'ra-via';
+            source.textContent = via.textContent.trim();
+            source.style.color = getComputedStyle(via).color;
+            section.appendChild(source);
+          }
+          const heading = document.createElement('h4');
+          heading.className = 'ra-chapter';
+          const play = document.createElement('button');
+          play.type = 'button';
+          play.className = 'ra-seek';
+          play.textContent = '\u25B6';
+          play.setAttribute('aria-label', 'Play from here');
+          play.addEventListener('click', () => seek(start));
+          heading.appendChild(play);
+          const title = cardTitle ? cardTitle.textContent.trim() : chapter.title;
+          if (link) {
+            const a = document.createElement('a');
+            a.href = link.getAttribute('href');
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = title;
+            heading.appendChild(a);
+          } else {
+            heading.appendChild(document.createTextNode(title));
+          }
+          section.appendChild(heading);
+          if (card && !card.querySelector('.ra-play')) {
+            const listen = document.createElement('button');
+            listen.type = 'button';
+            listen.className = 'ra-play';
+            listen.textContent = '\u25B6 Listen';
+            listen.setAttribute('aria-label', 'Listen to this story');
+            listen.addEventListener('click', () => seek(start));
+            card.prepend(listen);
+          }
+        }
+        para = document.createElement('p');
+        section.appendChild(para);
+        body.appendChild(section);
+      }
+      const el = document.createElement('span');
+      el.className = 'ra-line';
+      el.textContent = seg.text;
+      el.dataset.i = lines.length;
+      para.append(el, ' ');
+      lines.push({ start: seg.startTime, end: seg.endTime, el, card });
+    });
+  }
+
+  // Index of the sentence playing at time t, or -1 between or after them.
+  function find(t) {
+    let lo = 0, hi = lines.length - 1, idx = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (lines[mid].start <= t) { idx = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    return idx >= 0 && t < lines[idx].end ? idx : -1;
+  }
+
+  function follow(el, smooth) {
+    if (!panel.open || Date.now() - manualAt < 4000) return;
+    const top = Math.max(el.offsetTop - body.clientHeight / 3, 0);
+    body.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  function sync() {
+    const i = find(audio.currentTime);
+    if (i === active) return;
+    const before = active >= 0 ? lines[active] : null;
+    const now = i >= 0 ? lines[i] : null;
+    active = i;
+    if (before) before.el.classList.remove('active');
+    if (now) { now.el.classList.add('active'); follow(now.el, true); }
+    const beforeCard = before && before.card, nowCard = now && now.card;
+    if (beforeCard !== nowCard) {
+      if (beforeCard) beforeCard.classList.remove('now-playing');
+      if (nowCard) nowCard.classList.add('now-playing');
+    }
+  }
+
+  let ticking = false;
+  function tick() {
+    sync();
+    if (audio.paused || audio.ended) ticking = false;
+    else requestAnimationFrame(tick);
+  }
+  function startTicking() {
+    if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+  }
+
+  function start() {
+    Promise.all([
+      getJSON(player.dataset.transcript),
+      getJSON(player.dataset.chapters).catch(() => ({ chapters: [] })),
+    ]).then(([transcript, chapterDoc]) => {
+      const segments = (transcript.segments || []).filter(s => typeof s.startTime === 'number' && s.text);
+      if (!segments.length) return;
+      build(segments, chapterDoc.chapters || []);
+      panel.hidden = false;
+      // timeupdate fires about 4 times a second of real time, so at 2x speed
+      // the highlight would trail by up to half a second of audio. While
+      // playing, check on every frame too. Background tabs get no frames,
+      // and timeupdate covers them.
+      audio.addEventListener('timeupdate', sync);
+      audio.addEventListener('seeked', sync);
+      audio.addEventListener('play', startTicking);
+      if (!audio.paused) startTicking();
+      if (audio.currentTime > 0) sync();
+    }).catch(() => {});
+  }
+
+  body.addEventListener('click', e => {
+    const line = e.target.closest && e.target.closest('.ra-line');
+    if (line) seek(lines[Number(line.dataset.i)].start);
+  });
+  ['wheel', 'touchstart', 'pointerdown'].forEach(type => {
+    body.addEventListener(type, () => { manualAt = Date.now(); }, { passive: true });
+  });
+  panel.addEventListener('toggle', () => {
+    if (panel.open && active >= 0) { manualAt = 0; follow(lines[active].el, false); }
+  });
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>

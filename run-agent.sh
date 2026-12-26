@@ -25,6 +25,12 @@ LOG_FILE="logs/techradar-agent-${LOG_DATE}.log"
 status=0
 /opt/homebrew/bin/uv run run.py --config config/config.toml --time 08:00 "$@" >>"$LOG_FILE" 2>&1 || status=$?
 
+# launchd ignores the exit status, so show a failed run on screen.
+if [ "$status" != 0 ]; then
+    echo "run failed (exit $status)" >>"$LOG_FILE"
+    osascript -e "display notification \"See $LOG_FILE\" with title \"Tech Radar run failed\"" >>"$LOG_FILE" 2>&1 || true
+fi
+
 # Tune only after a Friday scan, from the 7 days of evidence ending that day.
 # A run that finishes deletes those days' evidence; a failed or stopped run
 # keeps it. The weekday comes from LOG_DATE, so a --date backfill for a Friday

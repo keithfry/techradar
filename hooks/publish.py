@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -14,6 +15,22 @@ from newsradar.config import Config
 
 GIT_USER_NAME = "Keith Fry"
 GIT_USER_EMAIL = "keithfry@gmail.com"
+
+# Seconds to wait before each retry of the push and the site upload. Both have
+# failed on dropped connections that were gone minutes later.
+RETRY_WAITS = (15, 60, 180)
+
+
+def with_retries(step, name: str, log=print) -> None:
+    """Run step(), retrying after each wait in RETRY_WAITS. The last failure raises."""
+    for attempt, wait in enumerate(RETRY_WAITS, 1):
+        try:
+            step()
+            return
+        except RuntimeError:
+            log(f"  {name} failed (attempt {attempt} of {len(RETRY_WAITS) + 1}), retrying in {wait}s")
+            time.sleep(wait)
+    step()
 
 
 def run_git(repo_root: Path, args: list[str], check: bool = True, log=print) -> subprocess.CompletedProcess:
@@ -114,7 +131,7 @@ def publish_hook(paths: list[Path], config: Config, log=print) -> None:
             return
         raise RuntimeError(f"git commit failed:\n{result.stderr}")
 
-    run_git(repo_root, ["git", "-C", str(repo_root), "push"], log=log)
+    with_retries(lambda: run_git(repo_root, ["git", "-C", str(repo_root), "push"], log=log), "push", log=log)
     log(f"  pushed: {commit_msg}")
 
-    deploy_site(repo_root, log=log)
+    with_retries(lambda: deploy_site(repo_root, log=log), "site upload", log=log)

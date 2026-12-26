@@ -7,3 +7,12 @@
     Header set Cache-Control "no-cache"
   </Files>
 </IfModule>
+
+# Digest pages fetch their transcript and chapters from https://keithfry.net.
+# On www.keithfry.net that is another origin, so without this header the
+# browser blocks the fetch and the "Read along" panel stays hidden.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(transcript|chapters)\.json$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>

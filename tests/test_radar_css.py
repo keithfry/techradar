@@ -112,6 +112,12 @@ def test_htaccess_makes_browsers_revalidate_radar_css():
     assert 'Header set Cache-Control "no-cache"' in htaccess
 
 
+def test_htaccess_lets_www_pages_fetch_read_along_files():
+    htaccess = (CSS_PATH.parent / ".htaccess").read_text(encoding="utf-8")
+    assert r'<FilesMatch "\.(transcript|chapters)\.json$">' in htaccess
+    assert 'Header set Access-Control-Allow-Origin "*"' in htaccess
+
+
 def test_visited_links_change_color():
     css = _css()
     for selector in (".digest-list a:visited", ".card h3 a:visited"):

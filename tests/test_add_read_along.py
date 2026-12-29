@@ -38,6 +38,13 @@ def _old_page(**kwargs) -> str:
     return strip_read_along(_current_page(**kwargs))
 
 
+def test_page_with_an_older_script_gets_todays():
+    page = _current_page(mp3_url=_MP3, podcast_rss_url=_RSS, player_script_href="../../player.js")
+    older = page.replace(_READ_ALONG_JS, _READ_ALONG_JS.replace("RESTART_AFTER = 3", "RESTART_AFTER = 9"))
+    assert older != page
+    assert add_read_along(older) == page
+
+
 @pytest.mark.parametrize("kwargs", [
     {"mp3_url": _MP3, "podcast_rss_url": _RSS},
     {"mp3_url": _MP3},

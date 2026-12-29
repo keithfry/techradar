@@ -5,7 +5,8 @@ Each page with a podcast player gets the player and read-along panel that
 news-radar's generator writes today, and the read-along script before
 </body>. Pages without a .transcript.json next to them are skipped, since
 retention deletes the audio files after 90 days. Pages that already have the
-panel are reported as already updated, so running it again changes nothing.
+panel get today's script if theirs is older, and are otherwise reported as
+already updated, so running it again changes nothing.
 
     uv run scripts/add_read_along.py --config config/config.toml --since 2026-12-01 [--dry-run]
 """
@@ -29,19 +30,33 @@ _OLD_PLAYER_RE = re.compile(
     r'(?:\n  <a class="podcast-subscribe" href="(?P<rss>[^"]+)">🎙 Subscribe</a>)?'
     r'\n  </div>'
 )
+# The read-along script, whichever version the page was written with.
+_SCRIPT_RE = re.compile(
+    r"<script>\n\(function\(\)\{\n  const player = document\.querySelector\('\.podcast-player\[data-transcript\]'\);\n"
+    r".*?</script>\n",
+    re.DOTALL,
+)
 _BODY_END = "</script>\n</body>"
 ALREADY_UPDATED = "already updated"
 NO_TRANSCRIPT = "no transcript file"
 
 
 class AlreadyUpdated(ValueError):
-    """The page already has the read-along panel."""
+    """The page already has the read-along panel and today's script."""
 
 
 def add_read_along(html: str) -> str:
-    """Replace the old player with today's player and panel, and add the script."""
+    """Give the page today's player, panel and script.
+
+    A page that already has the panel only gets its script replaced.
+    """
     if "data-transcript=" in html:
-        raise AlreadyUpdated(ALREADY_UPDATED)
+        scripts = _SCRIPT_RE.findall(html)
+        if len(scripts) != 1:
+            raise ValueError("expected one read-along script")
+        if scripts[0] == _READ_ALONG_JS:
+            raise AlreadyUpdated(ALREADY_UPDATED)
+        return html.replace(scripts[0], _READ_ALONG_JS)
     players = list(_OLD_PLAYER_RE.finditer(html))
     if len(players) != 1:
         raise ValueError("expected one podcast player")

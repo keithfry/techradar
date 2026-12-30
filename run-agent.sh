@@ -7,6 +7,11 @@ set -euo pipefail
 # The tuner runs the ollama command, which lives in /usr/local/bin.
 export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 
+# Keep the Mac awake until this script exits, tuner included. -i blocks idle
+# sleep on battery or power. -s also blocks other sleep, on power only: with
+# the lid closed on battery, the Mac still sleeps and the run stalls.
+caffeinate -i -s -w $$ &
+
 cd /Users/keithfry/projects/techradar
 mkdir -p logs
 

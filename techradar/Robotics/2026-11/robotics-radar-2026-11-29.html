@@ -373,7 +373,13 @@
     const on = selector => e.target.closest && e.target.closest(selector);
     const step = on('.nav-btn');
     if (step) {
-      if (hasKeys) { e.stopPropagation(); moveSection(Number(step.dataset.step)); }
+      // While the audio plays, the buttons stay on read-along even after a
+      // tap elsewhere gave the keys back.
+      if (hasKeys || !audio.paused) {
+        e.stopPropagation();
+        setKeys(true);
+        moveSection(Number(step.dataset.step));
+      }
       return;
     }
     if (on('audio')) return; // Playing and pausing decide, see watchKeys.

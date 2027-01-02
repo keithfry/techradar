@@ -37,6 +37,12 @@ dedup_model = "anthropic/claude-haiku-5-5"
 dedup_batch_size = 0
 ad_detector_model = "ollama/ad-detector"
 ad_gate_enabled = true
+# Scores only the items the ad detector wants to remove. "log" records the
+# score and changes nothing. "apply" keeps an item scored under the threshold.
+ad_second_model = "ollama/nemotron-3.5-decision:8b-nvfp4"
+# On trial from 2027-01-02. The Friday report's "Second check" section scores it.
+ad_second_mode = "apply"
+ad_second_threshold = 0.5
 
 [pipeline]
 lookback_hours = 24

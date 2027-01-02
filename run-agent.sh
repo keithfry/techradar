@@ -37,8 +37,9 @@ if [ "$status" != 0 ]; then
 fi
 
 # Tune only after a Friday scan, from the 7 days of evidence ending that day.
-# A run that finishes deletes those days' evidence; a failed or stopped run
-# keeps it. The weekday comes from LOG_DATE, so a --date backfill for a Friday
+# Evidence stays for 30 days. A run that finishes saves the judge's verdicts, so
+# later runs skip those records and test each change on them too. A failed or
+# stopped run saves none. The weekday comes from LOG_DATE, so a --date backfill for a Friday
 # tunes too. Other days log a skip line and exit with the scan's status. After
 # a failed Friday, tune the missed week by hand with --days 14.
 if [ "$(date -j -f %Y-%m-%d "$LOG_DATE" +%u)" != 5 ]; then
